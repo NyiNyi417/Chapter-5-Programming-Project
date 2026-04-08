@@ -3,18 +3,20 @@
 
 #include <iostream>
 #include <fstream>
+#include <string>
 
 using namespace std;
 
 int main()
 {
-
-	 //input file data
+int classSize = 8; 
+string names;
+	   //open file{}
 	string fileName;
 	ifstream inFile;
 	cout << "Please enter filename here: ";
 	cin >> fileName;
-     //open file
+	string name;
 	inFile.open(fileName);
 		 while (!inFile)
 		 {
@@ -23,10 +25,25 @@ int main()
 			 inFile.open(fileName);
 	     }
 
+int student;
+int firstStudent{};
+int lastStudent{};
+		 while (inFile >> name){
+			 cout << "Name: " << name << endl;
+         }   
+		     if (firstStudent < classSize)
+				 name = firstStudent;
+             cout << "The first student in the line is: " << name << endl;
+			 cin >> name;
+			 if (lastStudent = classSize)
+				  name = lastStudent;
+             cout << "The last student in line is: " << name << endl;
+			 cin >> name;
 		 
-	 //put names alphabetically
-     //list who is in front of line and at the end
-             inFile.close();
+		 inFile.close();
+		
+
+		 return 0;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
