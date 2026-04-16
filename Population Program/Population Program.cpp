@@ -1,4 +1,5 @@
 // Population Program.cpp : This file contains the 'main' function. Program execution begins and ends there.
+//Program displays population size for each day
 
 #include <iostream>
 #include <fstream>
@@ -8,41 +9,39 @@ using namespace std;
 
 int main()
 {
-int classSize = 8; 
-string names;
-	   //open file{}
+	const int people = 1000;
+    int Year = 1900, populationGrowth, numStars;
+	//open file{}
+	
 	string fileName;
 	ifstream inFile;
 	cout << "Please enter filename here: ";
 	cin >> fileName;
-	string name;
+
 	inFile.open(fileName);
-		 while (!inFile)
-		 {
-			 cout << "Please enter a valid filename here:";
-			 cin >> fileName;
-			 inFile.open(fileName);
-	     }
+	while (!inFile)
+	{
+		cout << "Please enter a valid filename here:";
+		cin >> fileName;
+		inFile.open(fileName);
+	}
+    //Calculate population growth
+	
+	cout << "POPULATION BAR CHART" << endl;
+	cout << "(each * = 1000 people)" << endl;
+	
+	while (inFile >> populationGrowth)
+	{
+		cout << "Year" << Year++ << ": ";
+		numStars = populationGrowth / people;
+		for (int j = 0; j < numStars; j++)
+			cout << "*";
+		cout << endl;
+	}
+	
+	inFile.close();
 
-int student;
-int firstStudent{};
-int lastStudent{};
-		 while (inFile >> name){
-			 cout << "Name: " << name << endl;
-         }   
-		     if (firstStudent < classSize)
-				 name = firstStudent;
-             cout << "The first student in the line is: " << name << endl;
-			 cin >> name;
-			 if (lastStudent = classSize)
-				  name = lastStudent;
-             cout << "The last student in line is: " << name << endl;
-			 cin >> name;
-		 
-		 inFile.close();
-		
-
-		 return 0;
+	return 0;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu

@@ -18,12 +18,12 @@
     <ClCompile Include="Population Program.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="People.txt">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Lineup.txt">
+      <Filter>Source Files</Filter>
+    </Text>
+    <Text Include="People.txt">
       <Filter>Source Files</Filter>
     </Text>
   </ItemGroup>
