@@ -2,48 +2,46 @@
 //Program displays population size for each day
 
 #include <iostream>
-#include<iomanip>
+#include <fstream>
+#include <string>
 
 using namespace std;
 
 int main()
 {
-    //variables
-    double startpopulation, dailyincrease;
-    int days;
+	const int people = 1000;
+    int Year = 1900, populationGrowth, numStars;
+	//open file{}
+	
+	string fileName;
+	ifstream inFile;
+	cout << "Please enter filename here: ";
+	cin >> fileName;
 
-    //input the starting population size > 2
-    cout << "This Program calculates population size for each day"<<endl;
+	inFile.open(fileName);
+	while (!inFile)
+	{
+		cout << "Please enter a valid filename here:";
+		cin >> fileName;
+		inFile.open(fileName);
+	}
+    //Calculate population growth
+	
+	cout << "POPULATION BAR CHART" << endl;
+	cout << "(each * = 1000 people)" << endl;
+	
+	while (inFile >> populationGrowth)
+	{
+		cout << "Year" << Year++ << ": ";
+		numStars = populationGrowth / people;
+		for (int j = 0; j < numStars; j++)
+			cout << "*";
+		cout << endl;
+	}
+	
+	inFile.close();
 
-    cout << "Enter starting population size here: ";
-    while (!(cin >> startpopulation) || startpopulation < 2){ //Ensure input greater than 2
-        cout << "Invalid input! Please enter a number greater than 2: ";
-    }
-
-    //input percentage increase > 0
-    cout << "Enter percentage increase here: ";
-    while (!(cin >> dailyincrease) || dailyincrease < 0) { //Ensure input greater than 0
-        cout << "Invalid input! Please enter a precentage greater than 0: ";
-    }
-
-    //input number of days the population will multiply > 1
-    cout << "Enter the number of days to multiply here: ";
-    while (!(cin >> days) || days < 1) { //Ensure number of days is greater than 1
-        cout << "Invalid input! Please enter days greater than 1: ";
-    }
-    //display header
-    cout << fixed << setprecision(2);
-    cout << "\nDay\tpopsize\n";
-    cout << "------------ \n";
-
-    //Calculate population size
-    double popsize = startpopulation;
-    for (int day = 1; day <= days; ++day) { 
-        cout << day << "\t" << popsize << "\n";
-        popsize += popsize * (dailyincrease / 100.0);
-    }
-    //display population size for each day
-
+	return 0;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
