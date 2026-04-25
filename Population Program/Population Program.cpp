@@ -1,5 +1,5 @@
 // Population Program.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//Program displays population size for each day
+//Program displays pattern A, and then pattern B
 
 #include <iostream>
 #include <fstream>
@@ -9,38 +9,28 @@ using namespace std;
 
 int main()
 {
-	const int people = 1000;
-    int Year = 1900, populationGrowth, numStars;
-	//open file{}
-	
-	string fileName;
-	ifstream inFile;
-	cout << "Please enter filename here: ";
-	cin >> fileName;
 
-	inFile.open(fileName);
-	while (!inFile)
+	for (int i = 1; i <= 10; i++) 
 	{
-		cout << "Please enter a valid filename here:";
-		cin >> fileName;
-		inFile.open(fileName);
-	}
-    //Calculate population growth
-	
-	cout << "POPULATION BAR CHART" << endl;
-	cout << "(each * = 1000 people)" << endl;
-	
-	while (inFile >> populationGrowth)
-	{
-		cout << "Year" << Year++ << ": ";
-		numStars = populationGrowth / people;
-		for (int j = 0; j < numStars; j++)
-			cout << "*";
+		
+		for (int j = 0; j < i; j++)
+			cout << 'x';
 		cout << endl;
+
+		
+	}
+
+	
+	for (int i = 0; i < 10; i++)
+	{
+
+		for (int j = 10; j > i; j--)
+			cout << 'x';
+		cout << endl;
+
+
 	}
 	
-	inFile.close();
-
 	return 0;
 }
 
